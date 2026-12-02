@@ -1,4 +1,4 @@
-﻿// All site copy, links and lists live here. Edit this file to change the text on the page.
+// All site copy, links and lists live here. Edit this file to change the text on the page.
 
 export const asset = (path) => `${import.meta.env.BASE_URL}assets/${path}`
 
@@ -9,7 +9,7 @@ export const profile = {
   name: 'Rj Kenneth Sinsano',
   first: 'Rj Kenneth',
   last: 'Sinsano',
-  title: 'Web Developer Â· App Builder',
+  title: 'Web Developer · App Builder',
   location: 'Tagum City, PH',
   pitch:
     'I build web and mobile apps for small businesses: shop counters, booking systems, and clean websites. From idea to working app, made in Tagum City.',
@@ -37,19 +37,19 @@ export const services = [
     id: 'shop',
     title: 'Shop & counter apps',
     text: 'Sell faster at the counter, take cash or GCash, track stock and utang, and see daily sales on your phone.',
-    proof: 'Proof â†’ Meat Shop',
+    proof: 'Proof → Meat Shop',
   },
   {
     id: 'booking',
     title: 'Booking & rental apps',
     text: 'Let customers browse, book, and pay online, while you manage every booking from one simple owner app.',
-    proof: 'Proof â†’ Tagum Rentals',
+    proof: 'Proof → Tagum Rentals',
   },
   {
     id: 'web',
     title: 'Business websites',
     text: 'A fast, modern site that shows what you sell, your hours, and how to reach you, built to look great on phones.',
-    proof: 'Proof â†’ this website',
+    proof: 'Proof → this website',
   },
 ]
 
@@ -60,7 +60,7 @@ export const projects = [
     name: 'Tagum Rentals',
     text: 'Rent a car or motorcycle in Tagum City. Customers browse vehicles on a map and book online, even as an installable phone app; the owner handles bookings from a separate Flutter app.',
     tags: ['React', 'TypeScript', 'Vite', 'Supabase', 'PostgreSQL', 'Leaflet maps', 'PWA', 'Flutter', 'Vitest'],
-    status: 'Not online yet Â· demo on request',
+    status: 'Not online yet · demo on request',
     images: [
       { src: 'tagum-desktop.png', alt: 'Tagum Rentals website on desktop', w: 1440, h: 900 },
       { src: 'tagum-phone.png', alt: 'Tagum Rentals on a phone', w: 390, h: 844 },
@@ -72,7 +72,7 @@ export const projects = [
     name: 'Meat Shop',
     text: "A counter app for a meat shop that buys whole animals. Sell by cut, take cash or GCash, track utang and stock, and get sales reports on the owner's phone through Telegram.",
     tags: ['Python', 'Flask', 'SQLite', 'pywebview', 'Telegram bot', 'PyInstaller'],
-    status: 'Not online yet Â· demo on request',
+    status: 'Not online yet · demo on request',
     images: [
       { src: 'meat-sell.jpg', alt: 'Meat Shop selling screen', w: 800, h: 506 },
       { src: 'meat-report.jpg', alt: 'Meat Shop sales report chart', w: 800, h: 506 },
