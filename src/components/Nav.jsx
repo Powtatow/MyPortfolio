@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { navLinks, profile } from '../data'
+import GithubIcon from './GithubIcon'
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
@@ -26,9 +27,14 @@ export default function Nav() {
           ))}
         </div>
 
-        <a className="btn nav-contact" href="#contact">
-          Contact <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
+        <div className="nav-actions">
+          <a className="icon-btn" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="My GitHub profile">
+            <GithubIcon />
+          </a>
+          <a className="btn nav-contact" href="#contact">
+            Contact <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
 
         <button
           type="button"

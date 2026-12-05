@@ -4,7 +4,7 @@ import { contacts } from './data'
 
 test('page has every section, working anchors, contacts and one h1', () => {
   const { container } = render(<App />)
-  for (const id of ['home', 'services', 'work', 'stack', 'about', 'contact']) {
+  for (const id of ['home', 'services', 'process', 'work', 'stack', 'about', 'resume', 'contact']) {
     expect(container.querySelector(`section#${id}`)).not.toBeNull()
   }
   container.querySelectorAll('a[href^="#"]').forEach((a) => {

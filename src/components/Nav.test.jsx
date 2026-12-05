@@ -7,9 +7,10 @@ test('nav has all section links and a working mobile menu', async () => {
   const user = userEvent.setup()
   render(<Nav />)
   expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
-  for (const n of ['Home', 'Services', 'Work', 'Stack', 'Journey', 'Contact']) {
+  for (const n of ['Home', 'Services', 'Work', 'Stack', 'Journey', 'Resume', 'Contact']) {
     expect(screen.getAllByRole('link', { name: n })[0]).toHaveAttribute('href')
   }
+  expect(screen.getByRole('link', { name: 'My GitHub profile' })).toHaveAttribute('href', 'https://github.com/Powtatow')
   const toggle = screen.getByRole('button', { name: /menu/i })
   await user.click(toggle)
   expect(toggle).toHaveAttribute('aria-expanded', 'true')

@@ -27,11 +27,18 @@ const FirebaseLogo = () => (
   <svg width="14" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 7 3l4 7 2-4 7 13-8 4z" fill="#ffca28" /></svg>
 )
 
+const LaravelLogo = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff2d20" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 6.5 8 4l5 2.5v6L18 10l3 1.5v6L16 20l-5-2.5-8-4z" /><path d="M8 4v9l5 2.5" />
+  </svg>
+)
+
 const CHIPS = [
   { name: 'React', Logo: ReactLogo, style: { left: '22%', top: 300 }, delay: '0s' },
   { name: 'Flutter', Logo: FlutterLogo, style: { right: '21%', top: 380 }, delay: '1.2s' },
   { name: 'Supabase', Logo: SupabaseLogo, style: { left: '27%', top: 520 }, delay: '2.1s' },
   { name: 'Firebase', Logo: FirebaseLogo, style: { right: '25%', top: 220 }, delay: '3s' },
+  { name: 'Laravel', Logo: LaravelLogo, style: { right: '24%', top: 540 }, delay: '1.6s' },
 ]
 
 export default function Hero() {
@@ -91,9 +98,9 @@ export default function Hero() {
             <p className="hero-hello mono">// Hello, I'm</p>
             <h1 className="hero-name">{profile.first}{' '}<br />{profile.last}</h1>
             <p className="hero-title mono">{profile.title}</p>
+            <p className="hero-tagline">I build <span>{profile.tagline}</span></p>
           </div>
           <div className="hero-pitch">
-            <p>{profile.pitch}</p>
             <div className="btn-row">
               <a className="btn" href="#contact">Hire me <ArrowUpRight size={16} aria-hidden="true" /></a>
               <a className="btn-ghost" href="#work">See my work</a>

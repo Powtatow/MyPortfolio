@@ -11,14 +11,15 @@ export const profile = {
   last: 'Sinsano',
   title: 'Web Developer · App Builder',
   location: 'Tagum City, PH',
-  pitch:
-    'I build web and mobile apps for small businesses: shop counters, booking systems, and clean websites. From idea to working app, made in Tagum City.',
+  tagline: 'POS, booking & business apps.',
+  github: 'https://github.com/Powtatow',
 }
 
 export const contacts = [
   { id: 'messenger', label: 'Messenger', value: 'Message me on Messenger', href: 'https://m.me/rjkenneth.sinsano' },
   { id: 'email', label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
   { id: 'phone', label: 'Call or text', value: '0976 385 7977', href: 'tel:+639763857977' },
+  { id: 'github', label: 'GitHub', value: 'github.com/Powtatow', href: 'https://github.com/Powtatow' },
 ]
 
 export const navLinks = [
@@ -27,6 +28,7 @@ export const navLinks = [
   { label: 'Work', href: '#work' },
   { label: 'Stack', href: '#stack' },
   { label: 'Journey', href: '#about' },
+  { label: 'Resume', href: '#resume' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -37,7 +39,7 @@ export const services = [
     id: 'shop',
     title: 'Shop & counter apps',
     text: 'Sell faster at the counter, take cash or GCash, track stock and utang, and see daily sales on your phone.',
-    proof: 'Proof → Meat Shop',
+    proof: 'Proof → Meat Shop, Hardware POS',
   },
   {
     id: 'booking',
@@ -51,6 +53,20 @@ export const services = [
     text: 'A fast, modern site that shows what you sell, your hours, and how to reach you, built to look great on phones.',
     proof: 'Proof → this website',
   },
+]
+
+export const process = [
+  { n: '01', title: 'Talk', text: 'Message me. Tell me what your business needs and your budget.' },
+  { n: '02', title: 'Design', text: 'I show you how the app will look first, before building anything.' },
+  { n: '03', title: 'Build', text: 'I build and test it. You try it along the way and tell me what to change.' },
+  { n: '04', title: 'Launch', text: 'Your app goes live, and I show you and your staff how to use it.' },
+]
+
+// 30-40 second app commercials shown in the Work section.
+export const ads = [
+  { id: 'pos', name: 'Tibay Hardware POS', line: 'Sell faster. Track every branch. Know your cash.', video: 'ad-hardware-pos.mp4', poster: 'ad-hardware-pos.jpg' },
+  { id: 'rentals', name: 'Tagum Rentals', line: 'Book a car or motorcycle in Tagum, in minutes.', video: 'ad-tagum-rentals.mp4', poster: 'ad-tagum-rentals.jpg' },
+  { id: 'meat', name: 'Meat Shop', line: 'From whole animal to every cut, tracked.', video: 'ad-meat-shop.mp4', poster: 'ad-meat-shop.jpg' },
 ]
 
 export const projects = [
@@ -77,6 +93,19 @@ export const projects = [
       { src: 'meat-sell.jpg', alt: 'Meat Shop selling screen', w: 800, h: 506 },
       { src: 'meat-report.jpg', alt: 'Meat Shop sales report chart', w: 800, h: 506 },
       { src: 'meat-phone.jpg', alt: 'Meat Shop owner view on a phone', w: 450, h: 974 },
+    ],
+  },
+  {
+    id: 'pos',
+    kicker: '03 / Store system',
+    name: 'Hardware POS',
+    text: 'A point-of-sale system for a hardware store with branches in Tagum and Panabo. Cashiers sell with cash or GCash; owners track stock in every branch, approve returns and cash outs, move stock between branches, and export reports to Excel.',
+    tags: ['React', 'Laravel', 'Inertia', 'PHP', 'PHPUnit', 'Excel reports'],
+    status: 'Open source on GitHub · demo on request',
+    repo: 'https://github.com/Powtatow/tibay-hardware-pos',
+    images: [
+      { src: 'pos-dashboard.png', alt: 'Tibay Hardware POS owner dashboard', w: 2880, h: 1800 },
+      { src: 'pos-phone.png', alt: 'Tibay Hardware POS return approval on a phone', w: 780, h: 1688 },
     ],
   },
 ]
@@ -112,6 +141,8 @@ export const toolGroups = [
     label: 'Backend & data',
     title: 'Servers, databases, logins',
     tools: [
+      { name: 'Laravel', color: '#ff2d20' },
+      { name: 'PHP', color: '#777bb4' },
       { name: 'Supabase', color: '#3ecf8e' },
       { name: 'PostgreSQL', color: '#336791' },
       { name: 'Firebase', color: '#ffca28' },
@@ -137,8 +168,32 @@ export const about =
   "I'm a 4th-year student at UM Tagum and an OJT trainee at LGU Dujali. I like building apps that real people use every day: the shop owner at the counter, the customer booking a ride. I care about apps that are simple, fast, and look good."
 
 export const journey = [
-  { label: 'School', title: 'BSIT student at UM Tagum', text: 'Learned web and app development; now in 4th year.' },
+  { label: '2022 · School', title: 'ICT graduate at CARD-MRI', text: 'Finished Information and Communications Technology in Tagum.' },
+  { label: 'College', title: 'BSIT student at UM Tagum', text: 'Built Grind and Brew POS and an RFID parking system; graduating April 2027.' },
   { label: 'Project', title: 'Built Tagum Rentals', text: 'A full rental platform with a web app and a Flutter owner app.' },
   { label: 'Project', title: 'Built Meat Shop', text: 'A counter app for a real kind of store, with Telegram reports.' },
+  { label: 'Project', title: 'Built Tibay Hardware POS', text: 'A multi-branch store system with React and Laravel, open source on GitHub.' },
   { label: 'Now', title: 'OJT trainee at LGU Dujali', text: 'Working on real government office work, and open for projects.', now: true },
 ]
+
+// Web-safe resume: no home address, no reference contact details.
+export const resume = {
+  pdf: null, // put a web-safe PDF in public/assets and set its file name here to show the download button
+  summary:
+    'Information Technology student and OJT trainee at LGU Dujali, with hands-on experience troubleshooting computers and software, setting up systems, and building apps with programming and databases. Skilled in organizing files, preparing reports and presentations, and working well with a team.',
+  education: [
+    { title: 'BS Information Technology', place: 'University of Mindanao – Tagum College', when: 'Expected graduation: April 2027' },
+    { title: 'Information and Communications Technology', place: 'CARD-MRI Development Institute – Tagum', when: 'Graduated 2022' },
+  ],
+  schoolProjects: [
+    { title: 'Grind and Brew POS', text: 'A point-of-sale system for a coffee shop.' },
+    { title: 'RFID Automatic Parking', text: 'Arduino system that automates vehicle entry and parking access.' },
+  ],
+  training: ['Smart Communications, Inc.', 'Dynata Philippines, Inc.', 'UP Cebu Business Incubator for IT', 'JPMorgan Chase & Co.', 'Rivan IT Cebu'],
+  skills: ['Web development', 'UI/UX design', 'Canva & presentations', 'Microsoft Office', 'Google Workspace', 'File management'],
+  strengths: ['Positive attitude', 'Adaptability', 'Teamwork', 'Troubleshooting', 'Time management', 'Admin support'],
+  languages: [
+    { name: 'English', level: 'professional working proficiency' },
+    { name: 'Filipino', level: 'native' },
+  ],
+}

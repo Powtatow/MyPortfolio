@@ -6,7 +6,7 @@ export default function Journey() {
     <section id="about" className="section section--alt">
       <div className="container about-grid">
         <Reveal>
-          <p className="label">// 05 Journey</p>
+          <p className="label">// 06 Journey</p>
           <h2 className="h-display" style={{ marginBottom: 24 }}>About me</h2>
           <p className="about-text">{about}</p>
         </Reveal>

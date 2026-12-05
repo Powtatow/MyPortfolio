@@ -7,7 +7,7 @@ export default function Stack() {
   return (
     <section id="stack" className="section">
       <div className="container">
-        <p className="label">// 04 Stack</p>
+        <p className="label">// 05 Stack</p>
         <h2 className="h-display">Tools I use</h2>
         <p className="lead" style={{ margin: '16px 0 48px' }}>
           Everything here was used in a real project I built, not just a tutorial.

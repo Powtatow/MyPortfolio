@@ -11,7 +11,7 @@ test('card hover lift uses `translate`, which Motion inline transforms cannot ov
 })
 
 test('grids never demand more width than a 320px phone has', () => {
-  for (const sel of ['.grid-3', '.grid-tools', '.about-grid']) {
+  for (const sel of ['.grid-3', '.grid-tools', '.about-grid', '.grid-steps', '.grid-resume', '.grid-contact']) {
     const rule = css.split(/\r?\n/).find((l) => l.startsWith(sel + ' {'))
     expect(rule).toMatch(/minmax\(min\(\d+px,\s*100%\),\s*1fr\)/)
   }
