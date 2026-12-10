@@ -84,7 +84,8 @@ for tx in [420,760,1010,1330]:
 bg+=f'<rect x="0" y="{GY}" width="1440" height="8" fill="#0c0c0c"/>'+''.join(f'<rect x="{X}" y="{GY+4}" width="16" height="4" fill="#262626"/>' for X in range(20,1440,64))+f'<rect x="0" y="{GY}" width="1440" height="4" fill="var(--accent)"/>'
 
 heart=heart
-paper=[".ppppp.","pppRppq","pppRppq",".ppRpq."];paperS=["pppp","pRpq"]
+# the "resume" Rj throws is a bone (user asked for it to look like one)
+paper=["pp.....pp",".ppppppq.",".pppppqq.","pq.....qq"];paperS=["p....p","pppppq","p....q"]
 P.update({'p':'#f2efe6','q':'#cfc8b8','R':'#b91c1c'})
 rThrow=["...YYYYYYYY.SS..","..YYYYwYwYYYS...","..YYYYwYwYYY....","..YYYYYYYYYY....","..YYYYYYYYYY....","..YYQQQQQQY.....","..YYQYYYYQY.....","..YYYYYYYYY.....","...JJJJJJJJ.....","...JJJJJJJJ.....","...JJJjJJJJ.....","...JJJ..JJJ....."]
 DX=120;dt=GY-27*S;LAND=780
@@ -101,13 +102,22 @@ dinah=(f'<g><animateTransform attributeName="transform" type="translate" values=
        f'<animate attributeName="opacity" values="0;1;1" keyTimes="{k(0,0.8,T)}" dur="{T}s" repeatCount="indefinite"/>{dinah}</g>')
 # resume on the ground + sign (clickable)
 gy=GY-4*S;lx=LAND+14;ly=GY-92
+def pill(x0,y0,cw,ch,c):
+    # pixel capsule on the 4px grid: each row is trimmed by the circle at its ends
+    r=ch/2;out=''
+    for row in range(ch):
+        dy=row+0.5-r;inset=round(r-math.sqrt(max(r*r-dy*dy,0)))
+        out+=f'<rect x="{x0+inset*S}" y="{y0+row*S}" width="{(cw-2*inset)*S}" height="{S}" fill="{c}"/>'
+    return out
+tail=''.join(f'<rect x="{lx-(w*S)//2}" y="{ly+52+i*S}" width="{w*S}" height="{S}" fill="{c}"/>' for i,(w,c) in enumerate([(5,'#ffffff'),(3,'#ffffff'),(1,'#ffffff')]))
+tail+=''.join(f'<rect x="{lx-(w*S)//2}" y="{ly+48+i*S}" width="{w*S}" height="{S}" fill="#b91c1c"/>' for i,w in enumerate([3,3,1]))
 sign=(f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="1.2s" repeatCount="indefinite"/>'
-      f'<rect x="{lx-86}" y="{ly}" width="172" height="50" fill="#b91c1c" stroke="#ffffff" stroke-width="2"/><rect x="{lx-5}" y="{ly+50}" width="10" height="8" fill="#b91c1c"/>'
+      f'{pill(lx-88,ly,44,13,"#ffffff")}{pill(lx-84,ly+4,42,11,"#b91c1c")}{tail}'
       f'<text x="{lx}" y="{ly+22}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="19" fill="#ffffff">MY RESUME</text>'
       f'<text x="{lx}" y="{ly+41}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="14" fill="#ffffff">click me &#8595;</text></g>')
-glow=(f'<rect x="{LAND-6}" y="{gy-6}" width="{7*S+12}" height="{4*S+8}" fill="#b91c1c"><animate attributeName="opacity" values="0.15;0.6;0.15" dur="1.4s" repeatCount="indefinite"/></rect>')
-ground=f'{glow}{spr(paper,LAND,gy)}{sign}'
-resume=phase(4.4,4.6,spr(paper,LAND,gy))+phase(5.6,T,ground)
+glow=(f'<rect x="{LAND-10}" y="{gy-6}" width="{9*S+12}" height="{4*S+8}" fill="#b91c1c"><animate attributeName="opacity" values="0.15;0.6;0.15" dur="1.4s" repeatCount="indefinite"/></rect>')
+ground=spr(paper,LAND-4,gy)
+resume=phase(4.4,4.6,spr(paper,LAND-4,gy))+phase(5.6,T,ground)+phase(7.8,T,glow+sign)
 hx0,hy0=1040+2*S+2,GY-27*S+4
 fly=(f'<g display="none">{kt(3.4,4.4).replace("visibility","display").replace("visible","inline").replace("hidden","none")}<g>{spr(paperS,0,0)}'
      f'<animateMotion path="M{hx0},{hy0} Q{(hx0+LAND)//2},{hy0-110} {LAND},{gy}" keyPoints="0;0;1;1" keyTimes="{k(0,3.4,4.4,T)}" calcMode="linear" dur="{T}s" repeatCount="indefinite"/></g></g>')

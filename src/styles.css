@@ -254,8 +254,8 @@ h1, h2, h3, p { margin: 0; }
 .pixel-story { line-height: 0; overflow: hidden; }
 .pixel-story-stage { position: relative; min-width: 720px; }
 .pixel-story img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-/* matches the sign + paper box in pixel-story.svg: x 708-880, y 60-152 of 1440x160 */
-.pixel-story-resume { position: absolute; left: 49.17%; top: 37.5%; width: 11.95%; height: 57.5%; }
+/* matches the sign + bone box in pixel-story.svg: x 706-882, y 60-152 of 1440x160 */
+.pixel-story-resume { position: absolute; left: 49.03%; top: 37.5%; width: 12.22%; height: 57.5%; }
 .pixel-story-resume:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 /* the SVG's own animation can't be paused, so motion-sensitive visitors don't get it */
 @media (prefers-reduced-motion: reduce) { .pixel-story { display: none; } }
