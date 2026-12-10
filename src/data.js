@@ -178,7 +178,7 @@ export const journey = [
 
 // Web-safe resume: no home address, no reference contact details.
 export const resume = {
-  pdf: null, // put a web-safe PDF in public/assets and set its file name here to show the download button
+  pdf: 'Sinsano-Rj-Kenneth-Resume.pdf',
   summary:
     'Information Technology student and OJT trainee at LGU Dujali, with hands-on experience troubleshooting computers and software, setting up systems, and building apps with programming and databases. Skilled in organizing files, preparing reports and presentations, and working well with a team.',
   education: [

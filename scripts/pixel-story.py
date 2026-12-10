@@ -1,8 +1,9 @@
-# Builds public/assets/pixel-story.svg: pixel Rj walks Boning, Boning runs to Dinah,
-# then all three walk off. Pure SVG + SMIL, so it animates inside an <img>.
+# Builds public/assets/pixel-story.svg: Rj throws his resume, Boning fetches it, spots Dinah,
+# drops it and runs to her; all three walk off and the resume stays with a 'MY RESUME' sign.
+# Pure SVG + SMIL so it animates inside an <img>; the click target is a link over the img (Footer.jsx).
 # Run: python scripts/pixel-story.py public/assets/pixel-story.svg
 import math,sys,random
-S=4;GY=152;T=22
+S=4;GY=152;T=24
 def k(*ts): return ";".join(f"{t/T:.4f}" for t in ts)
 CAMO=['#5d6a3a','#3a4526','#7a5a35','#a8925e','#1f2116'];BR='#4e2a1a';CR='#e8dcc4'
 P={'A':'#6e3219','a':'#a4532a','K':'#151515','S':'#c98c5e','s':'#a56b42','E':'#1a1008','m':'#7a3e2a','w':'#e2dccd','k':'#111111','C':'#eee6d6','Q':'#1d2114','J':'#1a1c23','j':'#30333f','H':'#c9a47a','h':'#efeee8','X':'#111111','D':'#141414','T':'#b8742f','t':'#e0aa6e','V':'#f1ece3','N':'#1f2a4a','n':'#050505','P':'#e8738a','e':'#2b1a0e','r':'#e5484d'}
@@ -81,48 +82,56 @@ for tx in [420,760,1010,1330]:
     th=GY-round((30+18*(math.sin(tx*0.004+2)*0.6+math.sin(tx*0.011+4)*0.4))/4)*4
     bg+=f'<rect x="{tx+8}" y="{th-12}" width="4" height="12" fill="#262626"/><rect x="{tx}" y="{th-28}" width="20" height="16" fill="#262626"/><rect x="{tx+4}" y="{th-36}" width="12" height="8" fill="#262626"/>'
 bg+=f'<rect x="0" y="{GY}" width="1440" height="8" fill="#0c0c0c"/>'+''.join(f'<rect x="{X}" y="{GY+4}" width="16" height="4" fill="#262626"/>' for X in range(20,1440,64))+f'<rect x="0" y="{GY}" width="1440" height="4" fill="var(--accent)"/>'
-# Dinah (faces right) at x=120
-DX=120;dt=GY-27*S
-def glasses(ox,oy):
-    L=(ox+4*S,oy+6*S+2);R=(ox+8*S+2,oy+6*S+2);w=3*S;h=2*S;g=''
-    for gx,gy in (L,R):
-        g+=f'<rect x="{gx}" y="{gy}" width="{w}" height="{h}" fill="#fff0fa" fill-opacity="0.22" stroke="#e9cfdc" stroke-width="1.5"/>'
-    g+=f'<rect x="{L[0]+w}" y="{L[1]+2}" width="{R[0]-L[0]-w}" height="1.5" fill="#e9cfdc"/><rect x="{L[0]-S}" y="{L[1]+2}" width="{S}" height="1.5" fill="#e9cfdc"/>'
+
+heart=heart
+paper=[".ppppp.","pppRppq","pppRppq",".ppRpq."];paperS=["pppp","pRpq"]
+P.update({'p':'#f2efe6','q':'#cfc8b8','R':'#b91c1c'})
+rThrow=["...YYYYYYYY.SS..","..YYYYwYwYYYS...","..YYYYwYwYYY....","..YYYYYYYYYY....","..YYYYYYYYYY....","..YYQQQQQQY.....","..YYQYYYYQY.....","..YYYYYYYYY.....","...JJJJJJJJ.....","...JJJJJJJJ.....","...JJJjJJJJ.....","...JJJ..JJJ....."]
+DX=120;dt=GY-27*S;LAND=780
+def glasses(ox,oy,flip=False):
+    xs=[4*S,8*S+2] if not flip else [16*S-7*S,16*S-(8*S+2)-3*S];g=''
+    for gx in xs: g+=f'<rect x="{ox+gx}" y="{oy+6*S+2}" width="{3*S}" height="{2*S}" fill="#fff0fa" fill-opacity="0.22" stroke="#e9cfdc" stroke-width="1.5"/>'
+    a,b=sorted(xs);g+=f'<rect x="{ox+a+3*S}" y="{oy+6*S+3}" width="{b-a-3*S}" height="1.5" fill="#e9cfdc"/>'
     return g
-dStand=spr(dHead+dBody+dS,DX,dt)+glasses(DX,dt)
-dWav=spr(dHead+dWave+dS,DX,dt)+glasses(DX,dt)
 dA=["....ZZZZZZZZ....","....ZZZZZZZZZ...","...CCS....CCS..."];dB=[".....ZZZZZZZZ...","....ZZZZZZZZ....",".....CCSCCS....."]
-def fglasses(ox,oy):
-    # glasses mirrored for a left-facing sprite 16 wide
-    L=(ox+16*S-4*S-3*S,oy+6*S+2);R=(ox+16*S-(8*S+2)-3*S,oy+6*S+2);w=3*S;h=2*S;g=''
-    for gx,gy in (L,R):
-        g+=f'<rect x="{gx}" y="{gy}" width="{w}" height="{h}" fill="#fff0fa" fill-opacity="0.22" stroke="#e9cfdc" stroke-width="1.5"/>'
-    g+=f'<rect x="{R[0]+w}" y="{R[1]+2}" width="{L[0]-R[0]-w}" height="1.5" fill="#e9cfdc"/><rect x="{L[0]+w}" y="{L[1]+2}" width="{S}" height="1.5" fill="#e9cfdc"/>'
-    return g
-dwA=spr(dHead+dBody+dA,DX,dt,True)+fglasses(DX,dt);dwB=spr(dHead+dBody+dB,DX,dt-S,True)+fglasses(DX,dt-S)
-dinah=phase(0,9.6,dStand)+phase(9.6,13.5,alt(dWav,dStand,1.0))+phase(13.5,T,alt(dwA,dwB,0.34))
-dinah=(f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-600 0;-600 0" keyTimes="{k(0,13.5,19.5,T)}" dur="{T}s" repeatCount="indefinite"/>'
+dStand=spr(dHead+dBody+dS,DX,dt)+glasses(DX,dt);dWav=spr(dHead+dWave+dS,DX,dt)+glasses(DX,dt)
+dwA=spr(dHead+dBody+dA,DX,dt,True)+glasses(DX,dt,True);dwB=spr(dHead+dBody+dB,DX,dt-S,True)+glasses(DX,dt-S,True)
+dinah=phase(0,7.2,dStand)+phase(7.2,12,alt(dWav,dStand,1.0))+phase(12,T,alt(dwA,dwB,0.34))
+dinah=(f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-620 0;-620 0" keyTimes="{k(0,12,20,T)}" dur="{T}s" repeatCount="indefinite"/>'
        f'<animate attributeName="opacity" values="0;1;1" keyTimes="{k(0,0.8,T)}" dur="{T}s" repeatCount="indefinite"/>{dinah}</g>')
-# Rj group (faces left). local x=0 is his left edge.
+# resume on the ground + sign (clickable)
+gy=GY-4*S;lx=LAND+14;ly=GY-92
+sign=(f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="1.2s" repeatCount="indefinite"/>'
+      f'<rect x="{lx-86}" y="{ly}" width="172" height="50" fill="#b91c1c" stroke="#ffffff" stroke-width="2"/><rect x="{lx-5}" y="{ly+50}" width="10" height="8" fill="#b91c1c"/>'
+      f'<text x="{lx}" y="{ly+22}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="19" fill="#ffffff">MY RESUME</text>'
+      f'<text x="{lx}" y="{ly+41}" text-anchor="middle" font-family="monospace" font-weight="700" font-size="14" fill="#ffffff">click me &#8595;</text></g>')
+glow=(f'<rect x="{LAND-6}" y="{gy-6}" width="{7*S+12}" height="{4*S+8}" fill="#b91c1c"><animate attributeName="opacity" values="0.15;0.6;0.15" dur="1.4s" repeatCount="indefinite"/></rect>')
+ground=f'{glow}{spr(paper,LAND,gy)}{sign}'
+resume=phase(4.4,4.6,spr(paper,LAND,gy))+phase(5.6,T,ground)
+hx0,hy0=1040+2*S+2,GY-27*S+4
+fly=(f'<g display="none">{kt(3.4,4.4).replace("visibility","display").replace("visible","inline").replace("hidden","none")}<g>{spr(paperS,0,0)}'
+     f'<animateMotion path="M{hx0},{hy0} Q{(hx0+LAND)//2},{hy0-110} {LAND},{gy}" keyPoints="0;0;1;1" keyTimes="{k(0,3.4,4.4,T)}" calcMode="linear" dur="{T}s" repeatCount="indefinite"/></g></g>')
+# Rj (faces left)
 rt=GY-27*S
-rjA=spr(rHead+rBody+rA,0,rt,True);rjB=spr(rHead+rBody+rB,0,rt-S,True);rjIdle=spr(rHead+rBody+rB,0,rt,True)
-hx,hy=2*S+2,rt+18*S;cx,cy=-96+9*S,(GY-15*S)+9*S
-leash=f'<polyline points="{" ".join(f"{hx+(cx-hx)*k/12:.0f},{hy+(cy-hy)*k/12+math.sin(math.pi*k/12)*10:.0f}" for k in range(13))}" fill="none" stroke="#9a9a9a" stroke-width="3"/>'
-cx2=-112+9*S
-leash2=f'<polyline points="{" ".join(f"{hx+(cx2-hx)*k/12:.0f},{hy+(cy-hy)*k/12+math.sin(math.pi*k/12)*10:.0f}" for k in range(13))}" fill="none" stroke="#9a9a9a" stroke-width="3"/>'
-spark=''.join(f'<rect x="{round(hx-24+math.cos(a)*10)}" y="{round(hy+math.sin(a)*10)}" width="3" height="3" fill="#f2f2f2"/>' for a in [i*1.05 for i in range(6)])
-rj=(phase(0,7,alt(rjA,rjB,0.32))+phase(7,9,rjIdle)+phase(9,11,alt(rjA,rjB,0.18))+phase(11,13.5,rjIdle)+phase(13.5,T,alt(rjA,rjB,0.34))
-    +phase(0,8,leash)+phase(13.5,T,leash2)+phase(8,8.4,spark)
-    +phase(8,9,bubble(8*S,rt-30,'?!'))+phase(9,11,bubble(8*S,rt-30,'BONING!'))+phase(11.8,13.5,bubble(8*S,rt-30,'...')))
-rjG=(f'<g><animateTransform attributeName="transform" type="translate" values="1460 0;560 0;560 0;300 0;300 0;-300 0;-300 0" keyTimes="{k(0,7,9,11,13.5,19.5,T)}" dur="{T}s" repeatCount="indefinite"/>{rj}</g>')
-# Boning group (faces left)
+rjA=spr(rHead+rBody+rA,0,rt,True);rjB=spr(rHead+rBody+rB,0,rt-S,True);rjIdle=spr(rHead+rBody+rB,0,rt,True);rjT=spr(rHead+rThrow+rB,0,rt,True)
+hx,hy=2*S+2,rt+18*S;cy=(GY-15*S)+9*S
+def leash(off):
+    cx=off+9*S
+    return f'<polyline points="{" ".join(f"{hx+(cx-hx)*j/12:.0f},{hy+(cy-hy)*j/12+math.sin(math.pi*j/12)*10:.0f}" for j in range(13))}" fill="none" stroke="#9a9a9a" stroke-width="3"/>'
+rj=(phase(0,2.8,alt(rjA,rjB,0.32))+phase(2.8,3.2,rjIdle)+phase(3.2,3.8,rjT)+phase(3.8,5.6,rjIdle)+phase(5.6,9.6,alt(rjA,rjB,0.2))+phase(9.6,12,rjIdle)+phase(12,T,alt(rjA,rjB,0.34))
+    +phase(0,3.0,leash(-96))+phase(12,T,leash(-112))
+    +phase(3.2,4.4,bubble(8*S,rt-30,'FETCH!'))+phase(5.6,8,bubble(8*S,rt-30,'BONING!'))+phase(10,12,bubble(8*S,rt-30,'...')))
+rjG=(f'<g><animateTransform attributeName="transform" type="translate" values="1460 0;1040 0;1040 0;300 0;300 0;-320 0;-320 0" keyTimes="{k(0,2.8,5.6,9.6,12,20,T)}" dur="{T}s" repeatCount="indefinite"/>{rj}</g>')
+# Boning (faces left)
 gt=GY-15*S
 dfA=spr(ov(dog,t1,3)+gA,0,gt,True);dfB=spr(ov(dog,t2,3)+gB,0,gt-S,True);dfIdle=spr(ov(dog,t1,3)+gA,0,gt,True)
-drag=''.join(f'<rect x="{9*S+i*4}" y="{gt+9*S+round(i*1.5)}" width="3" height="3" fill="#9a9a9a"/>' for i in range(8))
-hop=(f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" dur="0.55s" repeatCount="indefinite"/>{alt(dfA,dfB,0.3)}{drag}</g>')
-hearts=''.join(f'<g opacity="0">{spr(heart,30+dx,gt-14)}<animateTransform attributeName="transform" type="translate" values="0 0;0 -34" dur="1.6s" begin="{b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" begin="{b}s" repeatCount="indefinite"/></g>' for dx,b in [(-12,0),(10,0.55),(0,1.1)])
-dg=(phase(0,7,alt(dfA,dfB,0.32))+phase(7,8,dfIdle+bubble(11*S,gt-30,'!'))+phase(8,9.2,alt(dfA,dfB,0.16)+drag)+phase(9.2,13.5,hop)+phase(9.6,13.5,hearts)+phase(13.5,T,alt(dfA,dfB,0.34)))
-dgG=(f'<g><animateTransform attributeName="transform" type="translate" values="1364 0;464 0;464 0;188 0;188 0;-412 0;-412 0" keyTimes="{k(0,7,8,9.2,13.5,19.5,T)}" dur="{T}s" repeatCount="indefinite"/>{dg}</g>')
+mouth=spr(paperS,-2,gt+7*S)
+hop=(f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -14;0 0" dur="0.55s" repeatCount="indefinite"/>{alt(dfA,dfB,0.3)}</g>')
+hearts=''.join(f'<g opacity="0">{spr(heart,30+o,gt-14)}<animateTransform attributeName="transform" type="translate" values="0 0;0 -34" dur="1.6s" begin="{b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.6s" begin="{b}s" repeatCount="indefinite"/></g>' for o,b in [(-12,0),(10,0.55),(0,1.1)])
+dg=(phase(0,2.8,alt(dfA,dfB,0.32))+phase(2.8,3.6,dfIdle)+phase(3.6,4.6,alt(dfA,dfB,0.15))+phase(4.6,5.6,dfIdle+mouth)+phase(5.0,5.6,bubble(11*S,gt-30,'!'))
+    +phase(5.6,7.2,alt(dfA,dfB,0.13))+phase(7.2,12,hop)+phase(7.6,12,hearts)+phase(12,T,alt(dfA,dfB,0.34)))
+dgG=(f'<g><animateTransform attributeName="transform" type="translate" values="1364 0;944 0;944 0;764 0;764 0;188 0;188 0;-432 0;-432 0" keyTimes="{k(0,2.8,3.6,4.6,5.6,7.2,12,20,T)}" dur="{T}s" repeatCount="indefinite"/>{dg}</g>')
 svg=('<svg viewBox="0 0 1440 160" width="1440" height="160" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">'
- +bg+dinah+dgG+rjG+'</svg>').replace('var(--accent)','#b91c1c')
+ +bg+resume+dinah+dgG+rjG+fly+'</svg>').replace('var(--accent)','#b91c1c')
+assert 'var(' not in svg
 open(sys.argv[1],'w').write(svg);print(len(svg))

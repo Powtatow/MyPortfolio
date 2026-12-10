@@ -10,4 +10,11 @@ describe('Footer', () => {
     expect(img.getAttribute('alt')).toBe('')
     expect(container.querySelector('.pixel-story + footer')).not.toBeNull()
   })
+
+  it('lets visitors download the resume by clicking it in the story', () => {
+    const { getByRole } = render(<Footer />)
+    const link = getByRole('link', { name: 'Download my resume (PDF)' })
+    expect(link.getAttribute('href')).toMatch(/assets\/Sinsano-Rj-Kenneth-Resume\.pdf$/)
+    expect(link.hasAttribute('download')).toBe(true)
+  })
 })
