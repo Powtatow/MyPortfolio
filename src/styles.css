@@ -251,6 +251,10 @@ h1, h2, h3, p { margin: 0; }
 .contact-meta strong { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
 
 /* ===== Footer ===== */
+.pixel-story { line-height: 0; overflow: hidden; }
+.pixel-story img { display: block; width: 100%; min-width: 720px; height: auto; image-rendering: pixelated; }
+/* the SVG's own animation can't be paused, so motion-sensitive visitors don't get it */
+@media (prefers-reduced-motion: reduce) { .pixel-story { display: none; } }
 .footer { padding: 32px 0 110px; border-top: 1px solid var(--line-soft); }
 .footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 11px; color: var(--label); }
 .back-top { border-color: var(--accent); color: var(--text); }
